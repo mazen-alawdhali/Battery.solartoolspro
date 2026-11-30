@@ -1,4 +1,4 @@
-const CACHE_NAME = 'battery-calculator-v12';
+const CACHE_NAME = 'battery-calculator-v13';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const ASSETS_TO_CACHE = [
@@ -37,11 +37,29 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// استراتيجية Network-First مع مهلة 3 ثوانٍ والرجوع للكاش عند التأخير أو الأوفلاين
+// استراتيجية التشغيل المحلي الفوري لصفحات التنقل + Network-First بمهلة 3 ثوانٍ لبقية الموارد
 self.addEventListener('fetch', (event) => {
     // السماح بتخزين الخطوط من Google Fonts وتجاهل بقية الطلبات الخارجية مثل APIs
     const isGoogleFont = event.request.url.startsWith('https://fonts.googleapis.com') || event.request.url.startsWith('https://fonts.gstatic.com');
     if (event.request.method !== 'GET' || (!event.request.url.startsWith(self.location.origin) && !isGoogleFont)) {
+        return;
+    }
+
+    if (event.request.mode === 'navigate') {
+        const reqPath = new URL(event.request.url).pathname;
+        const cacheKey = reqPath === '/' ? '/index.html' : reqPath;
+        event.respondWith(
+            caches.match(cacheKey).then((cached) => {
+                const net = fetch(event.request).then((res) => {
+                    if (res && res.status === 200) {
+                        const clone = res.clone();
+                        caches.open(CACHE_NAME).then((c) => c.put(cacheKey, clone));
+                    }
+                    return res;
+                }).catch(() => cached || caches.match('/index.html'));
+                return cached || net;
+            })
+        );
         return;
     }
 
@@ -51,6 +69,7 @@ self.addEventListener('fetch', (event) => {
 
             // مؤقت المهلة (3 ثوانٍ)
             const timeoutId = setTimeout(() => {
+                if (isTimedOut) return;
                 isTimedOut = true;
                 caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
                     if (cachedResponse) {
@@ -92,4 +111,11 @@ self.addEventListener('fetch', (event) => {
             });
         })
     );
+});
+
+// استقبال أمر تخطي الانتظار لتفعيل التحديث فوراً عند الحاجة
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    }
 });
