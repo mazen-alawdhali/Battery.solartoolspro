@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> <script>{ const p = new URLSearchParams(window.location.search).get('lang'); if (p === 'ar' || p === 'en') localStorage.setItem('batteryMonitorLang', p); if ((p || localStorage.getItem('batteryMonitorLang')) === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'Battery Runtime Calculator | Storage Capacity & Discharge Time'; } }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="manifest" id="appManifest" href="/site.webmanifest"> <script>window.updateAppManifest = function(lang) { const el = document.getElementById('appManifest'); if (!el) return; if (lang === 'en') { const b = window.location.origin; const m = { name: "Battery Runtime Calculator", short_name: "Battery Calc", description: "Precision engineering tool to calculate remaining battery runtime, usable capacity, and safe Depth of Discharge (DoD) for lithium and lead-acid batteries.", start_url: b + "/?lang=en", display: "standalone", background_color: "#0f172a", theme_color: "#0f172a", dir: "ltr", lang: "en", icons: [{ src: b + "/favicon-96x96.png", sizes: "96x96", type: "image/png" }, { src: b + "/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: b + "/web-app-manifest-192x192.png", sizes: "192x192", type: "image/png" }, { src: b + "/web-app-manifest-512x512.png", sizes: "512x512", type: "image/png" }] }; el.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(m))); } else { el.setAttribute('href', '/site.webmanifest'); } }; if (document.documentElement.lang === 'en') window.updateAppManifest('en');</script>
     <meta name="theme-color" content="#000000">
     <meta name="description" content="حاسبة زمن البطارية: أداة هندسية دقيقة لحساب زمن التشغيل المتبقي، السعة الفعلية بالأمبير والكيلوواط، وضبط عمق التفريغ الآمن DoD لبطاريات الليثيوم والرصاص.">
-    <meta name="keywords" content="حاسبة زمن البطارية, حاسبة البطارية, مراقب البطارية, حساب زمن تشغيل البطارية, حاسبة الطاقة الشمسية, سعة بطارية الليثيوم, حساب Ah و kWh, بطاريات الجل, أحمال الإنفرتر, Battery Runtime Calculator, Battery Monitor, solar battery runtime calculator, battery backup calculator, lithium battery discharge calculator, battery capacity monitor, battery runtime estimator, Mazen Al-Awdhali">
+    <meta name="keywords" content="حاسبة زمن البطارية, حاسبة البطارية, مراقب البطارية, حساب زمن تشغيل البطارية, حاسبة الطاقة الشمسية, سعة بطارية الليثيوم, حساب Ah و kWh, بطاريات الجل, أحمال الإنفرتر, Battery Runtime Calculator, Battery Calc, Battery Monitor, Solar Battery Runtime Calculator, Battery Backup Time Calculator, Lithium Battery Discharge Calculator, Battery Capacity Monitor, Off-Grid Battery Runtime Estimator, Inverter Load Runtime Calculator"> <link rel="alternate" hreflang="ar" href="https://battery.solartoolspro.com/"> <link rel="alternate" hreflang="en" href="https://battery.solartoolspro.com/?lang=en"> <link rel="alternate" hreflang="x-default" href="https://battery.solartoolspro.com/">
     <meta property="og:title" content="حاسبة زمن البطارية">
     <meta property="og:description" content="حاسبة زمن البطارية: أداة هندسية دقيقة لحساب زمن التشغيل المتبقي.">
     <meta property="og:image" content="https://battery.solartoolspro.com/preview.png">
@@ -468,7 +468,7 @@
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update13').then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=update14').then(reg => {
             console.log('PWA Service Worker Registered Successfully', reg);
         }).catch(err => console.error('Service Worker Registration Failed', err));
     });
@@ -609,7 +609,7 @@ function toggleLanguage() {
 function applyLanguage() {
     const langData = i18n[currentLang];
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'; document.querySelectorAll('.visitor-counter svg').forEach(s => s.style.transform = currentLang === 'ar' ? 'scaleX(-1)' : 'scaleX(1)');
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang; document.title = currentLang === 'en' ? 'Battery Runtime Calculator | Storage Capacity & Discharge Time' : 'حاسبة زمن البطارية | حساب زمن التشغيل المتبقي'; if (window.updateAppManifest) window.updateAppManifest(currentLang);
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
