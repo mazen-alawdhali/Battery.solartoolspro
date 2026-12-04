@@ -1,4 +1,4 @@
-const CACHE_NAME = 'battery-calculator-v15';
+const CACHE_NAME = 'battery-calculator-v16';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const ASSETS_TO_CACHE = [
