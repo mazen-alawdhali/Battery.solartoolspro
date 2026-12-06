@@ -144,10 +144,11 @@
     <div class="content-section">
         <div class="section-title" id="sec2Title">⚡ أبرز مميزات التطبيق</div>
         <ul class="features-list" id="featuresList">
-            <li><strong>حساب السعة الفعلية:</strong> تحديد السعة المطلوبة بدقة بالأمبير-ساعة (Ah) والكيلوواط-ساعة (kWh) لبطاريات الليثيوم والرصاص.</li>
-            <li><strong>إدارة عمق التفريغ الآمن (DoD):</strong> حماية البطاريات من التفريغ العميق وضمان ضبط مستويات الشحن الآمنة لإطالة العمر الافتراضي.</li>
-            <li><strong>تقدير زمن التشغيل:</strong> حساب الزمن المتبقي لتشغيل الأحمال الكهربائية الموصلة بناءً على معدل الاستهلاك الميداني.</li>
-            <li><strong>العمل بدون إنترنت (Offline Operations):</strong> إجراء كافة الحسابات فوراً في المواقع الميدانية والنائية بدون الحاجة للاتصال بالإنترنت.</li>
+            <li><strong>وحدات قياس متعددة وجهود قياسية:</strong> دعم الحساب بوحدات الأمبير-ساعة (Ah)، والواط-ساعة (Wh)، والكيلوواط-ساعة (kWh) لبطاريات الليثيوم والرصاص مع جهود المنظومات (12V / 24V / 48V).</li>
+            <li><strong>دليل التفريغ الذكي وحماية الشحن (DoD &amp; SoC):</strong> دليل تفاعلي مدمج لنسب التفريغ الموصى بها، مع شريط مؤشر حي وتنبيهات لونية تمنع تجاوز الحد الأدنى الآمن للشحن تلقائياً لإطالة عمر البطارية.</li>
+            <li><strong>تحليل الطاقة الفعلي وتيار السحب:</strong> تقدير زمن التشغيل المتبقي مع احتساب كفاءة التحويل واستهلاك الإنفرتر الذاتي (W) وعرض مخزون الطاقة وتيار السحب الفعلي بالأمبير (A).</li>
+            <li><strong>مشاركة النتيجة كصورة:</strong> إنشاء بطاقة ملخص احترافية (PNG) تضم زمن التشغيل المتوقع ومواصفات المنظومة وتحليل الطاقة لمشاركتها أو حفظها بنقرة واحدة.</li>
+            <li><strong>العمل بدون إنترنت والحفظ التلقائي:</strong> إجراء كافة الحسابات فوراً في المواقع الميدانية بدون الحاجة للاتصال بالإنترنت، مع حفظ تلقائي لآخر البيانات المدخلة.</li>
             <li><strong>واجهة ثنائية اللغة (عربي / إنجليزي):</strong> دعم كامل ومباشر للغتين العربية والإنجليزية لتوفير تجربة استخدام مرنة واحترافية للمهندسين والفنيين.</li>
         </ul>
     </div>
@@ -192,10 +193,11 @@ const i18n = {
         sec1Text: 'تطبيق <strong>"حاسبة زمن البطارية"</strong> هو حليفك الميداني المتخصص لحساب وتقييم أداء بنوك البطاريات لمنظومات الطاقة الشمسية والأجهزة الكهربائية بدقة عالية.',
         sec2Title: '⚡ أبرز مميزات التطبيق',
         features: [
-            '<strong>حساب السعة الفعلية:</strong> تحديد السعة المطلوبة بدقة بالأمبير-ساعة (Ah) والكيلوواط-ساعة (kWh) لبطاريات الليثيوم والرصاص.',
-            '<strong>إدارة عمق التفريغ الآمن (DoD):</strong> حماية البطاريات من التفريغ العميق وضمان ضبط مستويات الشحن الآمنة لإطالة العمر الافتراضي.',
-            '<strong>تقدير زمن التشغيل:</strong> حساب الزمن المتبقي لتشغيل الأحمال الكهربائية الموصلة بناءً على معدل الاستهلاك الميداني.',
-            '<strong>العمل بدون إنترنت (Offline Operations):</strong> إجراء كافة الحسابات فوراً في المواقع الميدانية والنائية بدون الحاجة للاتصال بالإنترنت.',
+            '<strong>وحدات قياس متعددة وجهود قياسية:</strong> دعم الحساب بوحدات الأمبير-ساعة (Ah)، والواط-ساعة (Wh)، والكيلوواط-ساعة (kWh) لبطاريات الليثيوم والرصاص مع جهود المنظومات (12V / 24V / 48V).',
+            '<strong>دليل التفريغ الذكي وحماية الشحن (DoD &amp; SoC):</strong> دليل تفاعلي مدمج لنسب التفريغ الموصى بها، مع شريط مؤشر حي وتنبيهات لونية تمنع تجاوز الحد الأدنى الآمن للشحن تلقائياً لإطالة عمر البطارية.',
+            '<strong>تحليل الطاقة الفعلي وتيار السحب:</strong> تقدير زمن التشغيل المتبقي مع احتساب كفاءة التحويل واستهلاك الإنفرتر الذاتي (W) وعرض مخزون الطاقة وتيار السحب الفعلي بالأمبير (A).',
+            '<strong>مشاركة النتيجة كصورة:</strong> إنشاء بطاقة ملخص احترافية (PNG) تضم زمن التشغيل المتوقع ومواصفات المنظومة وتحليل الطاقة لمشاركتها أو حفظها بنقرة واحدة.',
+            '<strong>العمل بدون إنترنت والحفظ التلقائي:</strong> إجراء كافة الحسابات فوراً في المواقع الميدانية بدون الحاجة للاتصال بالإنترنت، مع حفظ تلقائي لآخر البيانات المدخلة.',
             '<strong>واجهة ثنائية اللغة (عربي / إنجليزي):</strong> دعم كامل ومباشر للغتين العربية والإنجليزية لتوفير تجربة استخدام مرنة واحترافية للمهندسين والفنيين.'
         ],
         sec3Title: '⚠️ تنبيه وإخلاء مسؤولية قانونية',
@@ -215,10 +217,11 @@ const i18n = {
         sec1Text: 'The <strong>"Battery Runtime Calculator"</strong> application is your specialized field ally to accurately compute and evaluate battery bank performance for solar systems and electrical appliances.',
         sec2Title: '⚡ Key Technical Features',
         features: [
-            '<strong>Actual Capacity Sizing:</strong> Accurately determines required capacity in Amp-hours (Ah) and Kilowatt-hours (kWh) for Lithium and Lead-Acid batteries.',
-            '<strong>Safe Depth of Discharge (DoD) Management:</strong> Protects batteries from deep discharge damage, ensuring safe operational limits to extend battery lifespan.',
-            '<strong>Backup Runtime Estimation:</strong> Calculates the remaining operational time for connected electrical loads based on real-time field consumption rates.',
-            '<strong>Offline Operations:</strong> Executes all calculations instantly in remote locations via a fast, lightweight interface available in Arabic and English.',
+            '<strong>Multiple Units &amp; Standard Voltages:</strong> Supports calculations in Amp-hours (Ah), Watt-hours (Wh), and Kilowatt-hours (kWh) for Lithium and Lead-Acid batteries across 12V, 24V, and 48V systems.',
+            '<strong>Smart DoD Guide &amp; SoC Protection:</strong> Built-in interactive Depth of Discharge guide with live visual battery gauges and color alerts that automatically enforce safe minimum SoC limits.',
+            '<strong>Real-Time Power &amp; Current Analysis:</strong> Estimates remaining runtime while factoring in conversion efficiency and inverter idle load (W), displaying usable energy and battery current draw (A).',
+            '<strong>Share Result as Image:</strong> Generates a clean summary card (PNG) containing estimated runtime, system specs, and power analysis for instant sharing or saving.',
+            '<strong>Offline Operations &amp; Auto-Save:</strong> Executes all calculations instantly in remote field locations without internet access, while automatically saving your latest inputs locally.',
             '<strong>Bilingual Interface (Arabic / English):</strong> Direct support for Arabic and English providing a flexible, professional user experience for engineers and technicians.'
         ],
         sec3Title: '⚠️ Engineering Disclaimer',
